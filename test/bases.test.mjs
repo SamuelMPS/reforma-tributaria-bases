@@ -150,3 +150,33 @@ test('integração mercadoria: redução só confirmada; injeção e zero de med
   assert.ok(diferimento.erro, 'diferimento (515001) não vira desconto no cálculo');
 });
 
+
+test('quarentena: 2303.20.00/2303.30.00 fora do Anexo X, dentro do IX pelo prefixo 2303', () => {
+  const base = ler('bases/ncm-lc214.v2026.12.22.json');
+  assert.deepEqual(base.quarentena.map((q) => q.prefixo_ncm).sort(), ['23032000', '23033000']);
+  for (const ncm of ['23032000', '23033000']) {
+    const r = consulta(ncm);
+    assert.ok(!r.matches.some((m) => m.id === 'X-11'));
+    assert.ok(temMatch(r, 'IX', 7) && temMatch(r, 'IX', 20));
+    assert.equal(r.selo, 'ambar'); // descrição/destinação decidem entre IX-7 e IX-20
+  }
+});
+
+test('divergências lei x Calculadora declaradas item a item no manifesto', () => {
+  const manifesto = ler('bases/manifesto-bases.json');
+  const alertas = manifesto.alertas.join('\n');
+  for (const trecho of ['1.10 e 2.10', 'item 34', 'itens 49 a 54', '1.4 a 1.12', 'XII e XIII']) {
+    assert.ok(alertas.includes(trecho), `alerta ausente: ${trecho}`);
+  }
+  assert.ok(manifesto.bases.curadoria.sha256, 'curadoria com hash no manifesto');
+  assert.equal(manifesto.bases.correlacao_lc116_nbs.arquivo, null);
+});
+
+test('exemplo do README e busca por descrição/código', () => {
+  const r = bases.consultarNcm('10063021', { confirmadoItem: 'I-1' });
+  assert.equal(r.resultadoConfirmado.cClassTrib, '200003');
+  assert.ok(bases.consultarNcm('96190000').perguntas.length > 0);
+  assert.ok(bases.buscarNcm('10063021').some((x) => x.ncmDigitos === '10063021'));
+  assert.ok(bases.buscarNcm('fralda').length > 0);
+  assert.deepEqual(bases.buscarNcm(''), []);
+});

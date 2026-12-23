@@ -38,8 +38,37 @@ confere(baseNcm.quarentena.length === 2,
   `quarentena com ${baseNcm.quarentena.length} vínculos, esperado 2 declarados no manifesto`);
 confere(baseNcm.vinculos.length === 906, `vínculos ${baseNcm.vinculos.length} != 906`);
 const manifestoJson = ler('bases/manifesto-bases.json');
-confere(Array.isArray(manifestoJson.alertas) && manifestoJson.alertas.length >= 2,
-  'divergências de contagem lei x Calculadora não declaradas no manifesto');
+// Contagens do manifesto contra os dados, não só contra o próprio manifesto.
+const cont = manifestoJson.bases.ncm_lc214.contagens;
+confere(baseNcm.anexo_itens.length === cont.anexo_itens, 'anexo_itens diverge do manifesto');
+confere(new Set(baseNcm.vinculos.map((v) => v.prefixo_ncm)).size === cont.prefixos_distintos,
+  'prefixos distintos divergem do manifesto');
+confere(baseNcm.vinculos.reduce((s, v) => s + v.excecoes.length, 0) === cont.excecoes,
+  'exceções divergem do manifesto');
+confere(Object.keys(baseNcm.ncm_vigente.descricoes_8dig).length === cont.ncm_8dig_vigentes,
+  'NCM vigentes divergem do manifesto');
+confere(baseNcm.imposto_seletivo_prefixos.length === cont.is_prefixos, 'prefixos IS divergem do manifesto');
+confere(JSON.stringify(baseNcm.quarentena) === JSON.stringify(manifestoJson.quarentena),
+  'quarentena da base difere da quarentena do manifesto');
+confere(Boolean(manifestoJson.bases.curadoria?.sha256), 'curadoria sem hash no manifesto');
+// Vínculo só para cClassTrib vigente e sem duplicidade.
+const chaves = new Set(baseNcm.vinculos.map((v) => `${v.prefixo_ncm}|${v.anexo_item_id}|${v.cclasstrib}`));
+confere(chaves.size === baseNcm.vinculos.length, 'vínculo duplicado');
+confere(baseNcm.vinculos.every((v) => vigentes.has(v.cclasstrib)),
+  'vínculo para cClassTrib inexistente ou não vigente');
+// Divergências lei x Calculadora declaradas item a item.
+const alertas = (manifestoJson.alertas || []).join('\n');
+for (const trecho of ['1.10 e 2.10', 'item 34', 'itens 49 a 54', '1.4 a 1.12', 'XII e XIII']) {
+  confere(alertas.includes(trecho), `divergência não declarada no manifesto: ${trecho}`);
+}
+// Quarentena não pode virar resposta: as duas NCM casam no Anexo IX
+// pelo prefixo 2303, nunca no item 11 do Anexo X.
+for (const ncm of ['23032000', '23033000']) {
+  const r = bases.consultarNcm(ncm);
+  confere(!r.matches.some((m) => m.id === 'X-11'), `${ncm} casou no Anexo X item 11 (quarentena)`);
+  confere(r.matches.some((m) => m.id === 'IX-7') && r.matches.some((m) => m.id === 'IX-20'),
+    `${ncm} perdeu a cobertura do prefixo 2303 nos itens IX-7/IX-20`);
+}
 confere(manifestoJson.bases.correlacao_lc116_nbs.arquivo === null,
   'correlação LC 116 x NBS (Anexo VIII, CC BY-ND) não pode ser distribuída neste repositório');
 if (fs.existsSync(path.join(DATA, 'correlacao_lc116_nbs.json'))) {

@@ -6,9 +6,10 @@ da fonte oficial e NÃO é distribuído neste repositório nem deve ser
 redistribuído. Este gerador existe para você gerar a base na sua máquina,
 a partir da fonte oficial, para uso próprio. Atribuição completa no NOTICE.
 
-Saída (local, fora do versionamento): data/correlacao_lc116_nbs.json (manifesto resumido +
+Saída (local, fora do versionamento): data/correlacao_lc116_nbs.json (manifesto resumido,
 pares item x NBS com cTribNac, atividades SN, cIndOp e cClassTrib com
-redução IBS/CBS, fundamento e aceito_nfse). Nenhum binário oficial fica
+redução IBS/CBS, fundamento e aceito_nfse, itens sem par na fonte e a
+regra de substituição de cIndOp da aba própria da planilha). Nenhum binário oficial fica
 no repositório: os .xlsx/.json de fonte são baixados dos portais oficiais
 e passados por caminho na linha de comando.
 
@@ -53,7 +54,18 @@ import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
 
-import openpyxl
+
+HASH_ANEXO_VIII_V102 = "12cc80bc92687856b47e961b98cdbaa3f8cae568c099b3ef71994e73482ac7d0"
+
+
+def _openpyxl():
+    try:
+        import openpyxl
+    except ImportError:
+        sys.exit("ERRO: falta o openpyxl para ler o .xlsx oficial. "
+                 "Instale com: pip install openpyxl")
+    return openpyxl
+
 
 CABECALHO_ESPERADO = [
     "Item LC 116", "Descrição Item", "NBS", "DESCRIÇÃO NBS", "COD_ATIV_SN",
@@ -101,7 +113,7 @@ def expandir_mesclagens(ws, max_col=10):
 
 
 def ler_anexo_viii(path):
-    wb = openpyxl.load_workbook(path, data_only=True)
+    wb = _openpyxl().load_workbook(path, data_only=True)
     if "tabela geral" not in wb.sheetnames:
         sys.exit(f"ERRO: aba 'tabela geral' ausente em {path}: {wb.sheetnames}")
     ws = wb["tabela geral"]
@@ -283,7 +295,7 @@ def extrair_snapshot_svrs(html_path):
 
 
 def ler_anexo_b(path):
-    wb = openpyxl.load_workbook(path, data_only=True)
+    wb = _openpyxl().load_workbook(path, data_only=True)
     ws = wb["LISTA.SERV.NAC."]
     por_subitem = {}
     total = 0
@@ -352,6 +364,7 @@ def enxugar(base):
         },
         "contagens": m["contagens"],
         "alertas_qualidade": (m.get("qualidade") or {}).get("alertas", []),
+        "lacunas_na_fonte": (m.get("qualidade") or {}).get("lacunas_na_fonte", []),
         "nota_reducao": (m.get("qualidade") or {}).get("nota_reducao"),
         "nota_cindop": "cIndOp pressupõe operação onerosa com adquirente "
                        "no País.",
@@ -384,7 +397,16 @@ def enxugar(base):
             "alternativas_condicionais": bool(
                 p.get("alternativas_condicionais")),
         })
-    return {"manifesto": manifesto, "pares": pares}
+    return {
+        "manifesto": manifesto,
+        "pares": pares,
+        # Sem isto, o item sem NBS na fonte (99.01.01) e a regra de
+        # substituição de cIndOp sumiam da saída, apesar de contados
+        # no manifesto.
+        "itens_sem_par": base.get("itens_sem_par") or [],
+        "regra_cindop_nao_onerosa_exterior":
+            base.get("regra_cindop_nao_onerosa_exterior"),
+    }
 
 
 def main():
@@ -395,10 +417,19 @@ def main():
                     "salva snapshot em fontes/)")
     ap.add_argument("--anexo-b", help=".xlsx oficial do Anexo B")
     ap.add_argument("--saida", required=True)
-    ap.add_argument("--data", default="2026-12-22",
-                    help="data de geração/baixa dos joins (AAAA-MM-DD)")
+    ap.add_argument("--data", default=None,
+                    help="data de geração/baixa dos joins (AAAA-MM-DD); "
+                         "padrão: hoje")
     args = ap.parse_args()
+    if not args.data:
+        from datetime import date
+        args.data = date.today().isoformat()
 
+    hash_fonte = sha256(args.anexo_viii)
+    if hash_fonte != HASH_ANEXO_VIII_V102:
+        print(f"AVISO: SHA-256 do Anexo VIII ({hash_fonte}) difere do "
+              f"conhecido da v1.02.00 ({HASH_ANEXO_VIII_V102}). Confira se "
+              "é versão nova da fonte oficial antes de usar o resultado.")
     pares, itens_sem_par, regra, contagens, lacunas = ler_anexo_viii(
         args.anexo_viii)
 
@@ -629,6 +660,7 @@ def main():
         "regra_cindop_nao_onerosa_exterior": regra,
         "pares": saida_pares,
     })
+    Path(args.saida).parent.mkdir(parents=True, exist_ok=True)
     Path(args.saida).write_text(
         json.dumps(base, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(contagens, ensure_ascii=False, indent=1))

@@ -1,1 +1,29 @@
-{"author":"Samuel Marques Pinheiro da Silva","description":"Bases oficiais versionadas da Reforma Tributária do consumo (NCM x LC 214, cClassTrib IT 2025.002 v1.71), com manifesto, hash, geradores, verificador e casos-ouro. Ferramenta educacional gratuita; não é parecer fiscal.","engines":{"node":">=18"},"keywords":["reforma-tributaria","ibs","cbs","lc-214","ncm","cclasstrib","nbs","lc-116"],"license":"MIT","name":"reforma-tributaria-bases","scripts":{"test":"node --test","verificar-bases":"node scripts/verificar-bases.mjs"},"type":"module","version":"2026.12.22"}
+{
+  "author": "Samuel Marques Pinheiro da Silva",
+  "description": "Bases oficiais versionadas da Reforma Tributária do consumo (NCM x LC 214, cClassTrib IT 2025.002 v1.71), com manifesto, hash, geradores, verificador e casos-ouro. Ferramenta educacional gratuita; não é parecer fiscal.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "reforma-tributaria",
+    "ibs",
+    "cbs",
+    "lc-214",
+    "ncm",
+    "cclasstrib",
+    "nbs",
+    "lc-116"
+  ],
+  "license": "MIT",
+  "name": "reforma-tributaria-bases",
+  "scripts": {
+    "test": "node --test test/bases.test.mjs",
+    "verificar-bases": "node scripts/verificar-bases.mjs"
+  },
+  "type": "module",
+  "version": "2026.12.22",
+  "main": "src/bases.mjs",
+  "exports": {
+    ".": "./src/bases.mjs"
+  }
+}

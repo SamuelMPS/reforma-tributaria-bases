@@ -1,7 +1,6 @@
 # Derivado do Anexo VIII (CC BY-ND 3.0): gerar localmente, nunca versionar
 # nem redistribuir. Ver README e NOTICE.
 data/correlacao_lc116_nbs.json
-data/catalogo_reclassificacao.json
 
 # Fontes oficiais baixadas para os geradores (ficam fora do repositório)
 fontes/

@@ -55,11 +55,40 @@ ARTIGO_ANEXO = {
     "VIII": "136", "IX": "138", "X": "139", "XI": "142", "XII": "144, I",
     "XIII": "145, I", "XV": "148",
 }
-# Vínculos em quarentena: divergência aparente lei x Calculadora, nunca
-# publicados como resposta (plano §4.2). Chave: (prefixo, anexo, item).
+# Vínculos excluídos por inconsistência interna da fonte (quarentena).
+# Evidência na Calculadora 1.7.3 após as 74 migrações: NCM_APLICAVEL
+# 997/998 ligam 2303.30.00/2303.20.00 ao ANXO_ID 780 (Anexo X, item 11,
+# cessão temporária de direitos de autor de obras jornalísticas) com
+# cClassTrib 200038 (insumos agropecuários, Anexo IX). Item de serviço
+# com NCM de resíduo agroindustrial e código do Anexo IX não se sustenta.
+# Decisão: excluir só esses dois vínculos. Não há perda de cobertura:
+# o prefixo 2303 já está vinculado aos itens IX-7 e IX-20 (200038 e
+# 515001), então as duas NCM continuam casando no Anexo IX, com a
+# descrição/destinação decidindo entre os itens. Se uma versão futura
+# da Calculadora corrigir o ANXO_ID, a quarentena fica vazia, as
+# contagens mudam e os testes obrigam revisão antes de publicar.
+# Chave: (prefixo, anexo, item).
+_MOTIVO_QUARENTENA = (
+    "inconsistência na fonte (Calculadora RFB 1.7.3): vínculo liga esta "
+    "NCM ao Anexo X, item 11 (cessão temporária de direitos de autor de "
+    "obras jornalísticas, serviço) com cClassTrib 200038 (Anexo IX). "
+    "Excluído da base; a NCM continua coberta pelo prefixo 2303 nos "
+    "itens IX-7 e IX-20, com descrição e destinação decidindo."
+)
 QUARENTENA = {
-    ("23032000", "X", "11"): "item 11 do Anexo X é cessão de direitos de autor jornalísticos (serviço); vínculo NCM 2303.20.00 com cClassTrib 200038 (Anexo IX) é incompatível com o item — aguardando revisão fiscal",
-    ("23033000", "X", "11"): "item 11 do Anexo X é cessão de direitos de autor jornalísticos (serviço); vínculo NCM 2303.30.00 com cClassTrib 200038 (Anexo IX) é incompatível com o item — aguardando revisão fiscal",
+    ("23032000", "X", "11"): _MOTIVO_QUARENTENA,
+    ("23033000", "X", "11"): _MOTIVO_QUARENTENA,
+}
+# Contagens da geração local de referência da correlação LC 116 x NBS
+# (Anexo VIII v1.02.00, com os joins SVRS e Anexo B). Usadas no manifesto
+# quando a correlação local não está presente na regeneração; são
+# referência declarada, não resultado daquela execução.
+CONTAGENS_CORRELACAO_REFERENCIA = {
+    "linhas_fisicas_dados": 1611, "linhas_uteis": 1609,
+    "linhas_em_branco": 2, "pares_item_x_nbs": 997, "itens": 209,
+    "itens_com_par": 208, "itens_sem_par": 1, "nbs_distintas": 731,
+    "cclasstrib_distintos": 32, "cindop_distintos": 24,
+    "nbs_fora_da_lista_anexo_b": 0,
 }
 
 
@@ -370,7 +399,7 @@ def main():
             "tipo": "lei",
             "descricao": "LC 214/2025 compilada (com LC 227/2026): anexos de bens I, IV, V, VI, VII, VIII, IX, X, XI, XII, XIII, XV; Anexo XIV revogado; arts. 125-149",
             "consultada_em": "2026-12-22",
-            "nota": "texto dos itens via tabela ANEXO da Calculadora; contagens conferidas contra o compilado (I=26, IV=105, V=26 subitens, VI=81, VII=17, VIII=7, IX=35, X=57, XI=44 subitens, XII=17, XIII=6, XV=6) — divergências de contagem registradas em alertas, não corrigidas em silêncio",
+            "nota": "texto dos itens via tabela ANEXO da Calculadora; contagens conferidas contra o compilado na pesquisa (I=26, IV=105, V=26 subitens, VI=81, VII=17, VIII=7, IX=35, X=57, XI=44 subitens, XII=17, XIII=6, XV=6) — divergências de contagem registradas em alertas, não corrigidas em silêncio",
         },
         {
             "tipo": "ncm-vigente",
@@ -386,9 +415,29 @@ def main():
     for anexo, esperado in esperado_lei.items():
         if contagem_itens.get(anexo) != esperado:
             alertas.append(f"Anexo {anexo}: {contagem_itens.get(anexo)} itens na Calculadora != {esperado} contados na lei compilada")
+    # Divergências de contagem lei compilada x Calculadora, item a item
+    # (contagens da lei conferidas no compilado em 22/12/2026). Nada é
+    # completado por inferência: item ausente na fonte fica ausente e
+    # declarado aqui, no manifesto e no README.
     alertas.append(
-        "Anexos V (24 linhas), IX (34), X (51), XI (35), XII (19), XIII (7) na Calculadora contam subitens de forma distinta da lei (V=26 subitens, IX=35, X=57, XI=44 subitens, XII=17, XIII=6): itens de serviço e subitens agrupados explicam parte; conferência item a item é revisão fiscal pendente"
+        "Anexo V: lei com 26 subitens (1.1-1.13, 2.1-2.10, 3.1-3.3), Calculadora com 24 — faltam os subitens de bens 1.10 e 2.10, sem texto nem vínculo nesta base; produto desses subitens não casa por aqui"
     )
+    alertas.append(
+        "Anexo IX: lei com 35 itens, Calculadora com 34 — falta o item 34 (serviço, entre os itens de serviço 22-33 e a vinhaça do item 35); sem efeito em vínculo NCM"
+    )
+    alertas.append(
+        "Anexo X: lei com 57 itens, Calculadora com 51 — faltam os itens 49 a 54; os itens presentes de bens (42-45) têm vínculo, os demais são serviço/direitos sem NCM nesta base"
+    )
+    alertas.append(
+        "Anexo XI: lei com 44 subitens (14 de serviço 1.1-1.14 e 30 de bens 2.1-2.30), Calculadora com 35 — faltam os subitens de serviço 1.4 a 1.12; os 30 de bens estão presentes"
+    )
+    alertas.append(
+        "Anexos XII e XIII: diferença só de subdivisão — XII tem 17 itens na lei e 19 linhas na Calculadora (item 1 dividido em 1.1-1.3); XIII tem 6 itens na lei e 7 linhas (item 2 dividido em 2.1-2.2)"
+    )
+    if len(quarentena) != 2:
+        alertas.append(
+            f"quarentena com {len(quarentena)} vínculos, diferente dos 2 conhecidos (2303.20.00/2303.30.00 -> Anexo X item 11): a fonte pode ter corrigido a inconsistência; revisar antes de publicar"
+        )
     alertas.append(
         "Anexo I item 26 (fórmulas dietoterápicas p/ erros inatos, 2106.90.90, zero) coexiste com Anexo VI (60%): descrição decide; plano §4.5 caso 9 previa só VI — base mostra os dois"
     )
@@ -435,6 +484,18 @@ def main():
         (saida / nome).write_text(texto, encoding="utf-8")
         arquivos[nome] = {"sha256": sha256_bytes(texto.encode("utf-8")), "bytes": len(texto.encode("utf-8"))}
 
+    # Curadoria própria (manual, CC BY 4.0): entra no manifesto com hash
+    # para o verificador detectar alteração sem registro. O gerador não
+    # a escreve nem a altera.
+    curadoria_path = saida / "curadoria-ncm.json"
+    curadoria_info = None
+    if curadoria_path.exists():
+        curadoria_info = {
+            "arquivo": "curadoria-ncm.json",
+            "licenca": "CC BY 4.0 (curadoria própria; ver NOTICE)",
+            "sha256": sha256_file(curadoria_path),
+            "bytes": len(curadoria_path.read_bytes()),
+        }
     manifesto = {
         "gerado_em": args.data,
         "gerador": "scripts/gerar-bases-ncm.py",
@@ -460,6 +521,7 @@ def main():
                     "quarentena": len(quarentena),
                 },
             },
+            "curadoria": curadoria_info,
             "correlacao_lc116_nbs": {
                 "arquivo": None,
                 "distribuicao": ("NÃO distribuído neste repositório: o Anexo VIII é CC BY-ND 3.0 e o JSON "
@@ -472,7 +534,7 @@ def main():
                 "sha256_arquivo_oficial": "12cc80bc92687856b47e961b98cdbaa3f8cae568c099b3ef71994e73482ac7d0",
                 "licenca_fonte": "CC BY-ND 3.0 (rodapé do Portal da NFS-e) — ver NOTICE",
                 "natureza": "preliminar/orientativa, não vinculante",
-                "contagens_da_geracao_local_de_referencia": correlacao.get("manifesto", {}).get("contagens"),
+                "contagens_da_geracao_local_de_referencia": correlacao.get("manifesto", {}).get("contagens") or CONTAGENS_CORRELACAO_REFERENCIA,
             },
         },
         "fontes": fontes,

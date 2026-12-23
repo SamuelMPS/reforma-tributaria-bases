@@ -45,8 +45,9 @@ export function loadBases() {
 
   function verificarManifesto() {
     const problemas = [];
-    for (const chave of ['cclasstrib', 'ncm_lc214']) {
+    for (const chave of ['cclasstrib', 'ncm_lc214', 'curadoria']) {
       const b = manifesto.bases[chave];
+      if (!b) continue; // manifesto antigo, sem curadoria registrada
       const arquivo = path.join(BASES_DIR, b.arquivo);
       const hash = crypto.createHash('sha256').update(fs.readFileSync(arquivo)).digest('hex');
       if (hash !== b.sha256) problemas.push(`${b.arquivo}: hash diverge do manifesto`);

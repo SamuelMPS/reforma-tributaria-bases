@@ -22680,14 +22680,14 @@
    "anexo": "X",
    "item": "11",
    "cclasstrib": "200038",
-   "motivo": "item 11 do Anexo X é cessão de direitos de autor jornalísticos (serviço); vínculo NCM 2303.30.00 com cClassTrib 200038 (Anexo IX) é incompatível com o item — aguardando revisão fiscal"
+   "motivo": "inconsistência na fonte (Calculadora RFB 1.7.3): vínculo liga esta NCM ao Anexo X, item 11 (cessão temporária de direitos de autor de obras jornalísticas, serviço) com cClassTrib 200038 (Anexo IX). Excluído da base; a NCM continua coberta pelo prefixo 2303 nos itens IX-7 e IX-20, com descrição e destinação decidindo."
   },
   {
    "prefixo_ncm": "23032000",
    "anexo": "X",
    "item": "11",
    "cclasstrib": "200038",
-   "motivo": "item 11 do Anexo X é cessão de direitos de autor jornalísticos (serviço); vínculo NCM 2303.20.00 com cClassTrib 200038 (Anexo IX) é incompatível com o item — aguardando revisão fiscal"
+   "motivo": "inconsistência na fonte (Calculadora RFB 1.7.3): vínculo liga esta NCM ao Anexo X, item 11 (cessão temporária de direitos de autor de obras jornalísticas, serviço) com cClassTrib 200038 (Anexo IX). Excluído da base; a NCM continua coberta pelo prefixo 2303 nos itens IX-7 e IX-20, com descrição e destinação decidindo."
   }
  ]
 }
