@@ -1,0 +1,122 @@
+{
+ "gerado_em": "2026-12-22",
+ "gerador": "scripts/gerar-bases-ncm.py",
+ "bases": {
+  "cclasstrib": {
+   "arquivo": "cclasstrib-it-2025.002-v1.71.json",
+   "versao": "IT 2025.002 v1.71 (30/10/2026)",
+   "sha256": "fa3a5b6da965b93103e9e1b1f45920fcfee37e2735f3a74a25a666a8654ea719",
+   "bytes": 93688,
+   "contagens": {
+    "codigos": 173,
+    "vigentes": 170,
+    "csts": 18
+   }
+  },
+  "ncm_lc214": {
+   "arquivo": "ncm-lc214.v2026.12.22.json",
+   "versao": "2026.12.22",
+   "sha256": "2cb9746d15640aef731b6d1ee6ed110f8cb496645997d7fdf70988ca2ae246b6",
+   "bytes": 970163,
+   "contagens": {
+    "anexo_itens": 412,
+    "itens_por_anexo": {
+     "I": 26,
+     "IV": 105,
+     "IX": 34,
+     "V": 24,
+     "VI": 81,
+     "VII": 17,
+     "VIII": 7,
+     "X": 51,
+     "XI": 35,
+     "XII": 19,
+     "XIII": 7,
+     "XV": 6
+    },
+    "vinculos": 906,
+    "prefixos_distintos": 444,
+    "excecoes": 72,
+    "is_prefixos": 23,
+    "ncm_8dig_vigentes": 10516,
+    "quarentena": 2
+   }
+  },
+  "correlacao_lc116_nbs": {
+   "arquivo": null,
+   "distribuicao": "NÃO distribuído neste repositório: o Anexo VIII é CC BY-ND 3.0 e o JSON derivado não é redistribuído. Gere localmente com scripts/gerar-base-servicos.py a partir da fonte oficial abaixo; o arquivo gerado fica fora do versionamento (.gitignore).",
+   "versao": "Anexo VIII v1.02.00 (2026-10-26)",
+   "fonte_oficial": "Anexo VIII - Tabela de Correlação, documentação técnica RTC do Portal da NFS-e",
+   "url_pagina": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx",
+   "url_download": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file",
+   "sha256_arquivo_oficial": "12cc80bc92687856b47e961b98cdbaa3f8cae568c099b3ef71994e73482ac7d0",
+   "licenca_fonte": "CC BY-ND 3.0 (rodapé do Portal da NFS-e) — ver NOTICE",
+   "natureza": "preliminar/orientativa, não vinculante",
+   "contagens_da_geracao_local_de_referencia": {
+    "linhas_fisicas_dados": 1611,
+    "linhas_uteis": 1609,
+    "linhas_em_branco": 2,
+    "pares_item_x_nbs": 997,
+    "itens": 209,
+    "itens_com_par": 208,
+    "itens_sem_par": 1,
+    "nbs_distintas": 731,
+    "cclasstrib_distintos": 32,
+    "cindop_distintos": 24,
+    "nbs_fora_da_lista_anexo_b": 0
+   }
+  }
+ },
+ "fontes": [
+  {
+   "tipo": "calculadora-rfb",
+   "descricao": "Calculadora de Tributos da RFB (regime regular), tabelas ANEXO/NCM_APLICAVEL/EXCECAO_NCM_APLICAVEL/CLASSIFICACAO_TRIBUTARIA após todas as migrações Flyway",
+   "versao": "1.7.3 (CHANGELOG 26/11/2026)",
+   "commit": "0d4b073da96db8d015e50736d1552bbc7623224e",
+   "licenca": "MIT (Portaria Cotec nº 342/2026), sem efeito vinculante ou normativo",
+   "sha256_migracoes": "57bba4a39c6248fe6096d8f5743bd75e81cc520911043ca56c82508222351fc3",
+   "migracoes_aplicadas": 74,
+   "nota": "afterMigrate.sql não aplicado (só tabelas de alíquota; incompatível com SQLite 3.45). Semente B0001 isolada NÃO é estado válido: contém Anexo XIV revogado."
+  },
+  {
+   "tipo": "cclasstrib-it",
+   "descricao": "Tabela cClassTrib/CST do Informe Técnico 2025.002, via tabelas da Calculadora (migração V0073, nova tabela 30/10/2026) e conferência cruzada com o join SVRS da correlação LC 116 x NBS",
+   "versao": "2025.002 v1.71 (30/10/2026)",
+   "sha256_snapshot_svrs": "8a29c57ec36c988326464d7877510aae6787231657f5fc40485525025b8eb2e2"
+  },
+  {
+   "tipo": "lei",
+   "descricao": "LC 214/2025 compilada (com LC 227/2026): anexos de bens I, IV, V, VI, VII, VIII, IX, X, XI, XII, XIII, XV; Anexo XIV revogado; arts. 125-149",
+   "consultada_em": "2026-12-22",
+   "nota": "texto dos itens via tabela ANEXO da Calculadora; contagens conferidas contra o compilado na pesquisa (I=26, IV=105, V=26 subitens, VI=81, VII=17, VIII=7, IX=35, X=57, XI=44 subitens, XII=17, XIII=6, XV=6) — divergências de contagem registradas em alertas, não corrigidas em silêncio"
+  },
+  {
+   "tipo": "ncm-vigente",
+   "descricao": "NCM vigente, Siscomex Classif (download JSON oficial)",
+   "ato": "Resolução Gecex nº 948/2026",
+   "vigente_em": "Vigente em 22/12/2026",
+   "sha256_arquivo": "be8e62af360ca361b41b05d55337179327304868137d6ce19f3942ebb3bb9640"
+  }
+ ],
+ "quarentena": [
+  {
+   "prefixo_ncm": "23033000",
+   "anexo": "X",
+   "item": "11",
+   "cclasstrib": "200038",
+   "motivo": "item 11 do Anexo X é cessão de direitos de autor jornalísticos (serviço); vínculo NCM 2303.30.00 com cClassTrib 200038 (Anexo IX) é incompatível com o item — aguardando revisão fiscal"
+  },
+  {
+   "prefixo_ncm": "23032000",
+   "anexo": "X",
+   "item": "11",
+   "cclasstrib": "200038",
+   "motivo": "item 11 do Anexo X é cessão de direitos de autor jornalísticos (serviço); vínculo NCM 2303.20.00 com cClassTrib 200038 (Anexo IX) é incompatível com o item — aguardando revisão fiscal"
+  }
+ ],
+ "alertas": [
+  "Anexos V (24 linhas), IX (34), X (51), XI (35), XII (19), XIII (7) na Calculadora contam subitens de forma distinta da lei (V=26 subitens, IX=35, X=57, XI=44 subitens, XII=17, XIII=6): itens de serviço e subitens agrupados explicam parte; conferência item a item é revisão fiscal pendente",
+  "Anexo I item 26 (fórmulas dietoterápicas p/ erros inatos, 2106.90.90, zero) coexiste com Anexo VI (60%): descrição decide; plano §4.5 caso 9 previa só VI — base mostra os dois"
+ ],
+ "publicacao": "bases preliminares e não vinculantes; atualização exige revisão fiscal humana antes de qualquer uso — ver README (limites) e NOTICE (licenças e atribuições)"
+}

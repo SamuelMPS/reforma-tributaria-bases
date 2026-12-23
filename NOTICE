@@ -1,0 +1,133 @@
+# NOTICE — licenças, atribuições e carve-outs
+
+Este repositório mistura código próprio, curadoria própria e dados de
+fontes oficiais. Cada camada tem a sua licença. Nada aqui relicencia o
+que não é do autor.
+
+Ferramenta educacional e de apoio: **não é parecer fiscal**, não
+substitui contador nem a legislação vigente. Bases oficiais preliminares
+e não vinculantes, nas versões e datas declaradas no README e no
+manifesto (`data/bases/manifesto-bases.json`). Sem garantia, nos termos
+das licenças abaixo.
+
+## 1. Código próprio — MIT
+
+`src/`, `scripts/` e `test/` são de Samuel Marques Pinheiro da Silva,
+sob a licença MIT do arquivo `LICENSE`.
+
+A licença do código **não** licencia marca nem ilustrações de terceiros
+ou do autor fora deste repositório.
+
+## 2. Curadoria própria — CC BY 4.0
+
+A camada de curadoria própria — `data/bases/curadoria-ncm.json`
+(condições por anexo, perguntas e regras sem anexo derivadas dos
+arts. 125–149 e 172–180 da LC 214/2025 compilada) e os textos próprios
+deste repositório (README, comentários e alertas redigidos pelo autor) —
+é de Samuel Marques Pinheiro da Silva, sob Creative Commons Atribuição
+4.0 Internacional (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/deed.pt_BR
+
+Ao reusar, atribua: "Samuel Marques Pinheiro da Silva,
+reforma-tributaria-bases, CC BY 4.0", com link para a licença e
+indicação de modificações, se houver.
+
+## 3. Carve-outs — o que NÃO está sob MIT nem CC BY 4.0
+
+Os itens abaixo **não** são do autor e **não** estão relicenciados:
+
+- **Textos de lei e tabelas oficiais** (LC 214/2025 compilada com a
+  LC 227/2026, LC 116/2003, NCM vigente do Siscomex Classif, tabela
+  cClassTrib/CST do Informe Técnico 2025.002): dados de fontes oficiais,
+  reproduzidos com a proveniência, versão e hash registrados no
+  manifesto. Consulte sempre a fonte oficial vigente.
+- **Vínculos NCM × anexo e nomes curtos de cClassTrib** em
+  `data/bases/ncm-lc214.v2026.12.22.json` e
+  `data/bases/cclasstrib-it-2025.002-v1.71.json`: derivados das tabelas
+  da Calculadora de Tributos da Receita Federal do Brasil (regime
+  regular), código aberto sob MIT, **sem efeito vinculante ou
+  normativo** (Portaria Cotec nº 342/2026, conforme registrado nas
+  fontes). O aviso MIT integral da RFB está reproduzido na seção 4.
+  Versão 1.7.3 (CHANGELOG de 26/11/2026), commit
+  `0d4b073da96db8d015e50736d1552bbc7623224e`, SHA-256 das migrações
+  aplicadas `57bba4a39c6248fe6096d8f5743bd75e81cc520911043ca56c82508222351fc3`.
+  Repositório oficial:
+  https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+- **Nome longo do IT (`nome_it`)** de 32 códigos cClassTrib: snapshot da
+  consulta oficial do Portal DF-e SVRS (SEFAZ-RS) da tabela do Informe
+  Técnico 2025.002 v1.71, SHA-256 do snapshot
+  `8a29c57ec36c988326464d7877510aae6787231657f5fc40485525025b8eb2e2`.
+- **Anexo VIII — Tabela de Correlação LC 116 × NBS** (documentação
+  técnica RTC do Portal da NFS-e): ver seção 5. O material derivado
+  **não é distribuído** neste repositório.
+
+## 4. Calculadora de Tributos da RFB — aviso MIT integral
+
+Reproduzido integralmente, como a licença MIT exige para cópias e
+porções substanciais:
+
+> MIT License
+>
+> Copyright (c) 2026 Receita Federal do Brasil
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+## 5. Anexo VIII (LC 116 × NBS) — CC BY-ND 3.0, derivado não distribuído
+
+Atribuição completa da fonte oficial:
+
+- **Obra:** Anexo VIII — Tabela de Correlação (item da LC 116 × NBS ×
+  cIndOp × cClassTrib), documentação técnica RTC do Portal da NFS-e.
+- **Versão:** v1.02.00, publicada em 26/10/2026. Material preliminar,
+  orientativo e não vinculante, conforme aviso da página RTC.
+- **Página oficial:**
+  https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx
+- **Download oficial:**
+  https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file
+- **SHA-256 do arquivo oficial (v1.02.00):**
+  `12cc80bc92687856b47e961b98cdbaa3f8cae568c099b3ef71994e73482ac7d0`
+- **Licença da fonte:** Creative Commons Atribuição-SemDerivações 3.0
+  (CC BY-ND 3.0), conforme rodapé do Portal da NFS-e:
+  https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR
+
+A CC BY-ND permite copiar e redistribuir a obra fiel, com atribuição,
+mas **não** distribuir material modificado/adaptado. Expandir as
+mesclagens da planilha, reagrupar em pares item × NBS e juntar outras
+tabelas é adaptação. Por isso este repositório **não distribui** o JSON
+derivado da correlação (`correlacao_lc116_nbs.json`) nem catálogo
+derivado dele: distribui só o gerador
+(`scripts/gerar-base-servicos.py`, código próprio MIT) e as instruções
+para você baixar a fonte oficial, conferir o hash e gerar a base na sua
+máquina, para uso próprio. O arquivo gerado fica fora do versionamento
+(`.gitignore`) e não deve ser redistribuído.
+
+Os joins opcionais do gerador também são de fontes oficiais, com
+proveniência registrada no manifesto da geração local: tabela
+cClassTrib/CST do Informe Técnico 2025.002 v1.71 via consulta oficial
+do Portal DF-e SVRS, e Anexo B — Lista de Serviço Nacional (cTribNac) e
+NBS 2.0 v1.01 (arquivo de 22/01/2026), SHA-256
+`e74b0be8ad204e458932efb1716225a3fb5703a84e5475ce5c4c6789d1c61b1a`,
+página oficial:
+https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-b-nbs2-lista-servico-nacional-snnfse-v1.01-20260122.xlsx
+
+## 6. Dependências
+
+Nenhuma dependência de execução em Node (só biblioteca padrão, Node 18+).
+Os geradores em Python usam só a biblioteca padrão, exceto
+`gerar-base-servicos.py`, que usa `openpyxl` para ler o `.xlsx` oficial.

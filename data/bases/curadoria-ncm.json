@@ -1,0 +1,156 @@
+{
+ "condicoes_por_anexo": {
+  "I": [
+   "destinação à alimentação humana",
+   "conformidade com a legislação específica quando o item exige (leite, fórmulas, sal iodado, pão francês)"
+  ],
+  "IV": [
+   "dispositivo regularizado na Anvisa (art. 131, § 1º)",
+   "zero só para comprador administração pública direta/autarquia/fundação ou entidade de saúde imune com Cebas/SUS (art. 144, II)"
+  ],
+  "IX": [
+   "destinação direta ao uso agropecuário/aquícola ou à fabricação de defensivo/ração, exceto animais domésticos (art. 138)",
+   "registro no MAPA quando exigido (art. 138, § 1º)",
+   "diferimento é eixo separado (quando recolhe), para contribuinte regular ou produtor rural não contribuinte (art. 138, § 2º)"
+  ],
+  "V": [
+   "requisitos da norma do órgão competente (art. 132, § 1º)",
+   "zero só para comprador administração pública ou entidade de saúde imune com Cebas/SUS (art. 145, II)"
+  ],
+  "VI": [
+   "zero só para comprador administração pública direta/autarquia/fundação ou entidade de saúde imune com Cebas/SUS (art. 146, § 2º)"
+  ],
+  "VII": [
+   "destinação ao consumo humano",
+   "descrição do item (ex.: suco sem adição de açúcar/edulcorantes/conservantes)",
+   "ressalvados os produtos dos Anexos I e XV"
+  ],
+  "VIII": [
+   "descrição do item decide (ex.: fralda na 9619.00.00; absorvente/coletor é art. 147, alíquota zero)"
+  ],
+  "X": [
+   "produção nacional artística/cultural/de evento/jornalística/audiovisual (art. 139)"
+  ],
+  "XI": [
+   "fornecimento à administração pública (art. 142, I); para particular, regra geral",
+   "segurança da informação/cibernética: sociedade com sócio brasileiro de no mínimo 20% do capital (art. 142, II)"
+  ],
+  "XII": [
+   "requisitos da Anvisa (art. 144, § 1º)"
+  ],
+  "XIII": [
+   "requisitos da norma do órgão competente (art. 145, § 1º)"
+  ],
+  "XV": [
+   "descrição e apresentação do item; cogumelos/trufas (0709.5 e 0710.80.00) fora do item 2"
+  ]
+ },
+ "nao_decidivel": [
+  {
+   "descricao": "Combustíveis podem estar no regime monofásico (arts. 172-180): incidência única, alíquota por unidade e crédito vedado na revenda. A lista operacional não está nesta base; redução de anexo não se aplica sobre regime monofásico.",
+   "fundamento": "LC 214/2025, arts. 172 a 180",
+   "id": "monofasico",
+   "prefixos_alerta": [
+    "2207",
+    "2709",
+    "2710",
+    "2711",
+    "3826"
+   ]
+  },
+  {
+   "descricao": "Prefixo consta da camada do Imposto Seletivo (Anexo XVII). O IS incide uma vez (produção/importação), com alíquota de lei ordinária e ressalvas de uso/característica não decididas nesta base; é camada separada e somável ao IBS/CBS, não redução.",
+   "fundamento": "LC 214/2025, arts. 409 a 438 e Anexo XVII",
+   "id": "imposto-seletivo"
+  },
+  {
+   "descricao": "Zona Franca de Manaus/Áreas de Livre Comércio: benefício depende de origem, destino, habilitação e crédito presumido (arts. 439-470) — não decidível por NCM.",
+   "fundamento": "LC 214/2025, arts. 439 a 470",
+   "id": "zfm"
+  },
+  {
+   "descricao": "Remessa internacional pelo Regime de Tributação Simplificada (RTS): redução/zero dos anexos não se aplica, salvo medicamento acabado importado por pessoa física para uso próprio.",
+   "fundamento": "LC 214/2025, art. 126, § 6º",
+   "id": "rts"
+  },
+  {
+   "descricao": "Na importação, os regimes de redução/zero valem atendidos os requisitos, mas regimes aduaneiros especiais e suspensão mudam o resultado.",
+   "fundamento": "LC 214/2025, art. 126, § 1º",
+   "id": "importacao"
+  }
+ ],
+ "natureza": "camada própria de curadoria, separada dos dados oficiais gerados; condições e perguntas derivadas dos arts. 125-149 e 172-180 da LC 214/2025 compilada (com LC 227/2026), revisada em 22/12/2026. Licença CC BY 4.0 (ver NOTICE).",
+ "opcoes_comprador": {
+  "IV": {
+   "comum": "200030",
+   "publico_cebas": "200005"
+  },
+  "V": {
+   "comum": "200031",
+   "publico_cebas": "200008"
+  },
+  "VI": {
+   "comum": "200033",
+   "publico_cebas": "200011"
+  }
+ },
+ "perguntas": {
+  "comprador": "Quem compra é órgão da administração pública (direta, autarquia ou fundação) ou entidade de saúde imune com Cebas/SUS?",
+  "comprador_xi": "O fornecimento é para a administração pública?",
+  "descricao": "Seu produto é exatamente o descrito neste item do anexo?",
+  "destinacao_agro": "A destinação é direta ao uso agropecuário/aquícola ou à fabricação de defensivo/ração (não é para animal doméstico)?",
+  "producao_nacional": "É produção nacional, nos termos do art. 139?",
+  "registro": "O produto tem o registro/regularização exigido (Anvisa, MAPA ou norma do órgão competente, conforme o item)?"
+ },
+ "regras_sem_anexo": [
+  {
+   "artigo": "147",
+   "cclasstrib": "200013",
+   "decidivel_por_ncm": false,
+   "descricao": "Saúde menstrual: tampões, absorventes higiênicos internos ou externos, calcinhas absorventes e coletores menstruais, na NCM 9619.00.00, com requisitos da Anvisa",
+   "id": "art147",
+   "pergunta": "É absorvente, tampão, calcinha absorvente ou coletor menstrual — ou é fralda?",
+   "prefixos_ncm": [
+    "96190000"
+   ]
+  },
+  {
+   "artigo": "133",
+   "cclasstrib": "200032",
+   "decidivel_por_ncm": false,
+   "descricao": "Medicamento registrado na Anvisa ou produzido por farmácia de manipulação: redução de 60% (regra geral). Alíquota zero (art. 146) depende de linha de cuidado, registro sanitário e da lista do ato conjunto MF/CGIBS divulgada a cada 120 dias (art. 146, § 3º), não localizada em fonte primária em 22/12/2026 — nunca zero automático. Anexo XIV foi revogado pela LC 227/2026.",
+   "id": "art133",
+   "pergunta": "É medicamento registrado na Anvisa (ou de farmácia de manipulação)?",
+   "prefixos_alerta": [
+    "3001",
+    "3002",
+    "3003",
+    "3004",
+    "3006"
+   ]
+  },
+  {
+   "artigo": "146, § 1º, III",
+   "cclasstrib": "200053",
+   "decidivel_por_ncm": false,
+   "descricao": "Soros e vacinas registrados na Anvisa: alíquota zero, se o produto for de fato soro ou vacina registrado",
+   "id": "art146-soros-vacinas",
+   "pergunta": "É soro ou vacina registrado na Anvisa?",
+   "prefixos_alerta": [
+    "3002"
+   ]
+  },
+  {
+   "artigo": "149",
+   "cclasstrib": "200015",
+   "decidivel_por_ncm": false,
+   "descricao": "Automóvel de passageiros de fabricação nacional para pessoa com deficiência/TEA ou taxista: alíquota zero com teto de preço e benefício limitado (art. 149, § 2º, II, redação da LC 227/2026) e condições do adquirente — não decidível por NCM",
+   "id": "art149",
+   "pergunta": "Quem compra é pessoa com deficiência/TEA ou taxista, dentro dos tetos do art. 149?",
+   "prefixos_alerta": [
+    "8703"
+   ]
+  }
+ ],
+ "revisada_em": "2026-12-22"
+}
